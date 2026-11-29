@@ -1,17 +1,28 @@
 package com.unisul.conversor;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.TextField;
 import javafx.scene.input.Clipboard;
 import javafx.scene.input.ClipboardContent;
+import javafx.stage.Stage;
+import javafx.scene.layout.VBox;
 
 public class PrimaryController {
 
     // 1. Ligação com os fx:id definidos no Scene Builder
-    @FXML private TextField txtDecimal;
-    @FXML private TextField txtBinario;
-    @FXML private TextField txtOctal;
-    @FXML private TextField txtHexadecimal;
+    @FXML
+    private TextField txtDecimal;
+    @FXML
+    private TextField txtBinario;
+    @FXML
+    private TextField txtOctal;
+    @FXML
+    private TextField txtHexadecimal;
+    @FXML
+    private VBox areaHistorico;
 
     // Instância da classe onde ficarão os cálculos da equipe
     private final ConversorService service = new ConversorService();
@@ -22,12 +33,14 @@ public class PrimaryController {
     // 2. Método executado automaticamente ao abrir a janela
     @FXML
     public void initialize() {
-        
+
         // Ouvinte do campo DECIMAL
         txtDecimal.textProperty().addListener((observable, oldValue, newValue) -> {
-            if (atualizando) return;
+            if (atualizando) {
+                return;
+            }
             atualizando = true;
-            
+
             if (newValue.isEmpty()) {
                 limparTodos();
             } else {
@@ -36,15 +49,17 @@ public class PrimaryController {
                 txtOctal.setText(resultados[1]);
                 txtHexadecimal.setText(resultados[2]);
             }
-            
+
             atualizando = false;
         });
 
         // Ouvinte do campo BINÁRIO
         txtBinario.textProperty().addListener((observable, oldValue, newValue) -> {
-            if (atualizando) return;
+            if (atualizando) {
+                return;
+            }
             atualizando = true;
-            
+
             if (newValue.isEmpty()) {
                 limparTodos();
             } else {
@@ -53,15 +68,17 @@ public class PrimaryController {
                 txtOctal.setText(resultados[1]);
                 txtHexadecimal.setText(resultados[2]);
             }
-            
+
             atualizando = false;
         });
 
         // Ouvinte do campo OCTAL
         txtOctal.textProperty().addListener((observable, oldValue, newValue) -> {
-            if (atualizando) return;
+            if (atualizando) {
+                return;
+            }
             atualizando = true;
-            
+
             if (newValue.isEmpty()) {
                 limparTodos();
             } else {
@@ -70,15 +87,17 @@ public class PrimaryController {
                 txtBinario.setText(resultados[1]);
                 txtHexadecimal.setText(resultados[2]);
             }
-            
+
             atualizando = false;
         });
 
         // Ouvinte do campo HEXADECIMAL
         txtHexadecimal.textProperty().addListener((observable, oldValue, newValue) -> {
-            if (atualizando) return;
+            if (atualizando) {
+                return;
+            }
             atualizando = true;
-            
+
             if (newValue.isEmpty()) {
                 limparTodos();
             } else {
@@ -87,7 +106,7 @@ public class PrimaryController {
                 txtBinario.setText(resultados[1]);
                 txtOctal.setText(resultados[2]);
             }
-            
+
             atualizando = false;
         });
     }
@@ -100,10 +119,25 @@ public class PrimaryController {
         atualizando = false;
     }
 
-    @FXML private void onCopiarDecimal()     { copiarParaAreaTransferencia(txtDecimal.getText()); }
-    @FXML private void onCopiarBinario()     { copiarParaAreaTransferencia(txtBinario.getText()); }
-    @FXML private void onCopiarOctal()       { copiarParaAreaTransferencia(txtOctal.getText()); }
-    @FXML private void onCopiarHexadecimal() { copiarParaAreaTransferencia(txtHexadecimal.getText()); }
+    @FXML
+    private void onCopiarDecimal() {
+        copiarParaAreaTransferencia(txtDecimal.getText());
+    }
+
+    @FXML
+    private void onCopiarBinario() {
+        copiarParaAreaTransferencia(txtBinario.getText());
+    }
+
+    @FXML
+    private void onCopiarOctal() {
+        copiarParaAreaTransferencia(txtOctal.getText());
+    }
+
+    @FXML
+    private void onCopiarHexadecimal() {
+        copiarParaAreaTransferencia(txtHexadecimal.getText());
+    }
 
     // Métodos auxiliares internos
     private void limparTodos() {
@@ -118,6 +152,28 @@ public class PrimaryController {
             ClipboardContent content = new ClipboardContent();
             content.putString(texto);
             Clipboard.getSystemClipboard().setContent(content);
+        }
+    }
+
+    @FXML
+    private void irParaTelaSecundaria(ActionEvent event) {
+        try {
+            // Identifica a janela atual
+            Stage janela = (Stage) ((javafx.scene.Node) event.getSource())
+                    .getScene().getWindow();
+
+            // Carrega a segunda tela
+            FXMLLoader loader = new FXMLLoader(
+                    App.class.getResource("secondary.fxml")
+            );
+
+            Parent root = loader.load();
+
+            // Substitui o conteúdo da janela atual
+            janela.getScene().setRoot(root);
+
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 }

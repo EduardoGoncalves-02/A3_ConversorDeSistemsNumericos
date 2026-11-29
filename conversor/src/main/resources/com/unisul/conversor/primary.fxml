@@ -6,6 +6,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <VBox alignment="CENTER" prefHeight="560.0" prefWidth="640.0" spacing="12.0" style="-fx-background-color: linear-gradient(to bottom right, #101827, #17263b);" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.unisul.conversor.PrimaryController">
    <padding>
@@ -75,6 +76,37 @@
             </VBox>
          </children>
       </VBox>
+      
+<!-- ÁREA RESERVADA PARA O HISTÓRICO -->
+
+<VBox fx:id="areaHistorico"
+      spacing="5"
+      prefHeight="75"
+      minHeight="75"
+      maxHeight="75"
+      style="-fx-background-color: #1c2c42; -fx-background-radius: 10; -fx-border-color: #34465e; -fx-border-radius: 10;">
+
+    <padding>
+        <Insets top="8" right="12" bottom="8" left="12"/>
+    </padding>
+
+    <children>
+
+        <Label text="HISTÓRICO DE CONVERSÕES"
+               style="-fx-text-fill: #72d6c9; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+
+        <Label text="As conversões realizadas aparecerão aqui."
+               style="-fx-text-fill: #aebbd0; -fx-font-size: 11px;"/>
+
+    </children>
+
+</VBox>
+
+      <Button fx:id="botao" mnemonicParsing="false" onAction="#irParaTelaSecundaria" text="Trocar de Tela" textFill="RED">
+         <font>
+            <Font size="22.0" />
+         </font>
+      </Button>
 
       <HBox alignment="CENTER" spacing="8.0">
          <children>
