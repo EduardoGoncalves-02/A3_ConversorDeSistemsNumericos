@@ -88,6 +88,7 @@
                             </children>
                         </VBox>
 
+
                         <!-- CONVERSÃO PARA BINÁRIO -->
                         <VBox spacing="7"
                               style="-fx-background-color: #1c2c42; -fx-background-radius: 10;">
@@ -187,6 +188,113 @@
 
                             </children>
                         </VBox>
+
+
+                        <!-- CONVERSÃO BINÁRIO PARA DECIMAL -->
+
+                        <VBox spacing="7"
+                              style="-fx-background-color: #1c2c42; -fx-background-radius: 10;">
+
+                            <padding>
+                                <Insets top="12" right="12" bottom="12" left="12"/>
+                            </padding>
+
+                            <children>
+
+                                <Label text="5. BINÁRIO PARA DECIMAL"
+                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+
+                                <Label text="Como funciona?"
+                                       style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+
+                                <Label text="Multiplique cada algarismo pela potência de 2 correspondente à sua posição. Comece da direita para a esquerda, utilizando o expoente zero."
+                                       wrapText="true"
+                                       style="-fx-text-fill: #d5deea; -fx-font-size: 12px;"/>
+
+                                <Label text="EXEMPLO: CONVERTER 1101 PARA DECIMAL"
+                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+
+                                <Label text="(1 x 2³) + (1 x 2²) +&#10;(0 x 2¹) + (1 x 2⁰)&#10;&#10;8 + 4 + 0 + 1 = 13"
+                                       style="-fx-text-fill: white; -fx-font-family: monospace; -fx-font-size: 12px;"/>
+
+                                <Label text="Resultado: 13"
+                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 17px; -fx-font-weight: bold;"/>
+
+                            </children>
+                        </VBox>
+
+
+                        <!-- CONVERSÃO OCTAL PARA DECIMAL -->
+
+                        <VBox spacing="7"
+                              style="-fx-background-color: #1c2c42; -fx-background-radius: 10;">
+
+                            <padding>
+                                <Insets top="12" right="12" bottom="12" left="12"/>
+                            </padding>
+
+                            <children>
+
+                                <Label text="6. OCTAL PARA DECIMAL"
+                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+
+                                <Label text="Como funciona?"
+                                       style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+
+                                <Label text="Multiplique cada algarismo pela potência de 8 correspondente à sua posição. Comece da direita para a esquerda."
+                                       wrapText="true"
+                                       style="-fx-text-fill: #d5deea; -fx-font-size: 12px;"/>
+
+                                <Label text="EXEMPLO: CONVERTER 15 PARA DECIMAL"
+                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+
+                                <Label text="(1 x 8¹) + (5 x 8⁰)&#10;&#10;8 + 5 = 13"
+                                       style="-fx-text-fill: white; -fx-font-family: monospace; -fx-font-size: 12px;"/>
+
+                                <Label text="Resultado: 13"
+                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 17px; -fx-font-weight: bold;"/>
+
+                            </children>
+                        </VBox>
+
+
+                        <!-- CONVERSÃO HEXADECIMAL PARA DECIMAL -->
+
+                        <VBox spacing="7"
+                              style="-fx-background-color: #1c2c42; -fx-background-radius: 10;">
+
+                            <padding>
+                                <Insets top="12" right="12" bottom="12" left="12"/>
+                            </padding>
+
+                            <children>
+
+                                <Label text="7. HEXADECIMAL PARA DECIMAL"
+                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+
+                                <Label text="Como funciona?"
+                                       style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+
+                                <Label text="Multiplique cada algarismo pela potência de 16 correspondente à sua posição. Lembre-se de substituir as letras A, B, C, D, E e F pelos valores de 10 a 15."
+                                       wrapText="true"
+                                       style="-fx-text-fill: #d5deea; -fx-font-size: 12px;"/>
+
+                                <Label text="EXEMPLO: CONVERTER D PARA DECIMAL"
+                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+
+                                <Label text="D = 13&#10;(13 x 16⁰)&#10;&#10;13 x 1 = 13"
+                                       style="-fx-text-fill: white; -fx-font-family: monospace; -fx-font-size: 12px;"/>
+
+                                <Label text="Resultado: 13"
+                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 17px; -fx-font-weight: bold;"/>
+
+                                <Label text="A = 10 | B = 11 | C = 12&#10;D = 13 | E = 14 | F = 15"
+                                       wrapText="true"
+                                       style="-fx-text-fill: #d5deea; -fx-font-size: 11px;"/>
+
+                            </children>
+                        </VBox>
+
 
                         <!-- RESUMO -->
                         <VBox spacing="7"
