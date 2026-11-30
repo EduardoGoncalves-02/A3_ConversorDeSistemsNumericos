@@ -2,20 +2,18 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.control.ScrollPane?>
-
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
 <VBox alignment="CENTER"
       prefHeight="560.0"
       prefWidth="640.0"
-      spacing="8.0"
+      spacing="10.0"
       style="-fx-background-color: #101827;"
       xmlns="http://javafx.com/javafx/26"
       xmlns:fx="http://javafx.com/fxml/1"
@@ -28,26 +26,30 @@
     <children>
 
         <!-- CABEÇALHO -->
+
         <VBox alignment="CENTER_LEFT" spacing="4">
+
             <children>
 
                 <Label text="MATERIAL DE APOIO"
                        style="-fx-text-fill: #72d6c9; -fx-font-size: 11px; -fx-font-weight: bold;"/>
 
-                <Label text="Aprenda a converter bases"
-                       style="-fx-text-fill: white; -fx-font-size: 23px; -fx-font-weight: bold;"/>
+                <Label text="Guia de Conversões"
+                       style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
 
-                <Label text="Consulte a tabela e acompanhe os exemplos de conversão."
+                <Label text="Aprenda a converter entre os sistemas numéricos."
                        style="-fx-text-fill: #aebbd0; -fx-font-size: 11px;"/>
 
             </children>
+
         </VBox>
 
         <!-- CONTEÚDO COM ROLAGEM -->
+
         <ScrollPane fitToWidth="true"
                     VBox.vgrow="ALWAYS"
-                    style="-fx-background: #101827; -fx-background-color: #101827;"
-                    hbarPolicy="NEVER">
+                    hbarPolicy="NEVER"
+                    style="-fx-background: #101827; -fx-background-color: #101827;">
 
             <content>
 
@@ -60,14 +62,16 @@
 
                     <children>
 
-                        <!-- TABELA -->
-                        <VBox spacing="8">
+                        <!-- TABELA DE EQUIVALÊNCIA -->
+
+                        <VBox spacing="7">
+
                             <children>
 
                                 <Label text="1. TABELA DE EQUIVALÊNCIA"
                                        style="-fx-text-fill: #72d6c9; -fx-font-size: 13px; -fx-font-weight: bold;"/>
 
-                                <Label text="Observe como os números de 0 a 15 são representados em cada sistema."
+                                <Label text="Consulte a representação dos números de 0 a 15 nas quatro bases."
                                        wrapText="true"
                                        style="-fx-text-fill: #aebbd0; -fx-font-size: 11px;"/>
 
@@ -86,217 +90,85 @@
                                 </GridPane>
 
                             </children>
+
                         </VBox>
 
+                        <!-- SELETOR DE CONVERSÃO -->
 
-                        <!-- CONVERSÃO PARA BINÁRIO -->
-                        <VBox spacing="7"
+                        <VBox spacing="10"
                               style="-fx-background-color: #1c2c42; -fx-background-radius: 10;">
 
                             <padding>
-                                <Insets top="12" right="12" bottom="12" left="12"/>
+                                <Insets top="13" right="13" bottom="13" left="13"/>
                             </padding>
 
                             <children>
 
-                                <Label text="2. DECIMAL PARA BINÁRIO"
+                                <Label text="2. ESCOLHA A CONVERSÃO"
                                        style="-fx-text-fill: #72d6c9; -fx-font-size: 13px; -fx-font-weight: bold;"/>
 
-                                <Label text="Como funciona?"
-                                       style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                                <HBox spacing="10" alignment="CENTER">
 
-                                <Label text="Divida o número decimal sucessivamente por 2. Anote os restos de cada divisão. Quando o quociente chegar a zero, leia os restos de baixo para cima."
+                                    <children>
+
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+                                            <children>
+
+                                                <Label text="BASE DE ORIGEM"
+                                                       style="-fx-text-fill: #aebbd0; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+
+                                                <ComboBox fx:id="cbOrigem"
+                                                          maxWidth="Infinity"
+                                                          prefWidth="250"
+                                                          style="-fx-font-size: 12px;"/>
+
+                                            </children>
+
+                                        </VBox>
+
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+                                            <children>
+
+                                                <Label text="BASE DE DESTINO"
+                                                       style="-fx-text-fill: #aebbd0; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+
+                                                <ComboBox fx:id="cbDestino"
+                                                          maxWidth="Infinity"
+                                                          prefWidth="250"
+                                                          style="-fx-font-size: 12px;"/>
+
+                                            </children>
+
+                                        </VBox>
+
+                                    </children>
+
+                                </HBox>
+
+                                <Label text="Selecione as bases para visualizar o método e um exemplo resolvido."
                                        wrapText="true"
-                                       style="-fx-text-fill: #d5deea; -fx-font-size: 12px;"/>
-
-                                <Label text="EXEMPLO: CONVERTER 13 PARA BINÁRIO"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 11px; -fx-font-weight: bold;"/>
-
-                                <Label text="13 ÷ 2 = 6  |  Resto: 1&#10;6 ÷ 2 = 3    |  Resto: 0&#10;3 ÷ 2 = 1    |  Resto: 1&#10;1 ÷ 2 = 0    |  Resto: 1"
-                                       style="-fx-text-fill: white; -fx-font-family: monospace; -fx-font-size: 12px;"/>
-
-                                <Label text="Resultado: 1101"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 17px; -fx-font-weight: bold;"/>
+                                       style="-fx-text-fill: #aebbd0; -fx-font-size: 10px;"/>
 
                             </children>
+
                         </VBox>
 
-                        <!-- CONVERSÃO PARA OCTAL -->
-                        <VBox spacing="7"
+                        <!-- ÁREA DINÂMICA DAS EXPLICAÇÕES -->
+
+                        <VBox fx:id="conteudoMetodo"
+                              spacing="9"
                               style="-fx-background-color: #1c2c42; -fx-background-radius: 10;">
 
                             <padding>
-                                <Insets top="12" right="12" bottom="12" left="12"/>
+                                <Insets top="14" right="14" bottom="14" left="14"/>
                             </padding>
 
-                            <children>
-
-                                <Label text="3. DECIMAL PARA OCTAL"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-                                <Label text="Como funciona?"
-                                       style="-fx-text-fill: white; -fx-font-weight: bold;"/>
-
-                                <Label text="O processo é semelhante ao binário, mas agora dividimos o número por 8. Os restos devem ser lidos de baixo para cima."
-                                       wrapText="true"
-                                       style="-fx-text-fill: #d5deea; -fx-font-size: 12px;"/>
-
-                                <Label text="EXEMPLO: CONVERTER 13 PARA OCTAL"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 11px; -fx-font-weight: bold;"/>
-
-                                <Label text="13 ÷ 8 = 1  |  Resto: 5&#10;1 ÷ 8 = 0    |  Resto: 1"
-                                       style="-fx-text-fill: white; -fx-font-family: monospace; -fx-font-size: 12px;"/>
-
-                                <Label text="Resultado: 15"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 17px; -fx-font-weight: bold;"/>
-
-                            </children>
                         </VBox>
-
-                        <!-- CONVERSÃO PARA HEXADECIMAL -->
-                        <VBox spacing="7"
-                              style="-fx-background-color: #1c2c42; -fx-background-radius: 10;">
-
-                            <padding>
-                                <Insets top="12" right="12" bottom="12" left="12"/>
-                            </padding>
-
-                            <children>
-
-                                <Label text="4. DECIMAL PARA HEXADECIMAL"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-                                <Label text="Como funciona?"
-                                       style="-fx-text-fill: white; -fx-font-weight: bold;"/>
-
-                                <Label text="Divida o número por 16 e anote os restos. No hexadecimal, os valores de 10 a 15 são representados pelas letras A, B, C, D, E e F."
-                                       wrapText="true"
-                                       style="-fx-text-fill: #d5deea; -fx-font-size: 12px;"/>
-
-                                <Label text="EXEMPLO: CONVERTER 13 PARA HEXADECIMAL"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 11px; -fx-font-weight: bold;"/>
-
-                                <Label text="13 ÷ 16 = 0  |  Resto: 13 (D)"
-                                       style="-fx-text-fill: white; -fx-font-family: monospace; -fx-font-size: 12px;"/>
-
-                                <Label text="Resultado: D"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 17px; -fx-font-weight: bold;"/>
-
-                                <Label text="Tabela de letras: A = 10 | B = 11 | C = 12 | D = 13 | E = 14 | F = 15"
-                                       wrapText="true"
-                                       style="-fx-text-fill: #d5deea; -fx-font-size: 11px;"/>
-
-                            </children>
-                        </VBox>
-
-
-                        <!-- CONVERSÃO BINÁRIO PARA DECIMAL -->
-
-                        <VBox spacing="7"
-                              style="-fx-background-color: #1c2c42; -fx-background-radius: 10;">
-
-                            <padding>
-                                <Insets top="12" right="12" bottom="12" left="12"/>
-                            </padding>
-
-                            <children>
-
-                                <Label text="5. BINÁRIO PARA DECIMAL"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-                                <Label text="Como funciona?"
-                                       style="-fx-text-fill: white; -fx-font-weight: bold;"/>
-
-                                <Label text="Multiplique cada algarismo pela potência de 2 correspondente à sua posição. Comece da direita para a esquerda, utilizando o expoente zero."
-                                       wrapText="true"
-                                       style="-fx-text-fill: #d5deea; -fx-font-size: 12px;"/>
-
-                                <Label text="EXEMPLO: CONVERTER 1101 PARA DECIMAL"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 11px; -fx-font-weight: bold;"/>
-
-                                <Label text="(1 x 2³) + (1 x 2²) +&#10;(0 x 2¹) + (1 x 2⁰)&#10;&#10;8 + 4 + 0 + 1 = 13"
-                                       style="-fx-text-fill: white; -fx-font-family: monospace; -fx-font-size: 12px;"/>
-
-                                <Label text="Resultado: 13"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 17px; -fx-font-weight: bold;"/>
-
-                            </children>
-                        </VBox>
-
-
-                        <!-- CONVERSÃO OCTAL PARA DECIMAL -->
-
-                        <VBox spacing="7"
-                              style="-fx-background-color: #1c2c42; -fx-background-radius: 10;">
-
-                            <padding>
-                                <Insets top="12" right="12" bottom="12" left="12"/>
-                            </padding>
-
-                            <children>
-
-                                <Label text="6. OCTAL PARA DECIMAL"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-                                <Label text="Como funciona?"
-                                       style="-fx-text-fill: white; -fx-font-weight: bold;"/>
-
-                                <Label text="Multiplique cada algarismo pela potência de 8 correspondente à sua posição. Comece da direita para a esquerda."
-                                       wrapText="true"
-                                       style="-fx-text-fill: #d5deea; -fx-font-size: 12px;"/>
-
-                                <Label text="EXEMPLO: CONVERTER 15 PARA DECIMAL"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 11px; -fx-font-weight: bold;"/>
-
-                                <Label text="(1 x 8¹) + (5 x 8⁰)&#10;&#10;8 + 5 = 13"
-                                       style="-fx-text-fill: white; -fx-font-family: monospace; -fx-font-size: 12px;"/>
-
-                                <Label text="Resultado: 13"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 17px; -fx-font-weight: bold;"/>
-
-                            </children>
-                        </VBox>
-
-
-                        <!-- CONVERSÃO HEXADECIMAL PARA DECIMAL -->
-
-                        <VBox spacing="7"
-                              style="-fx-background-color: #1c2c42; -fx-background-radius: 10;">
-
-                            <padding>
-                                <Insets top="12" right="12" bottom="12" left="12"/>
-                            </padding>
-
-                            <children>
-
-                                <Label text="7. HEXADECIMAL PARA DECIMAL"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 13px; -fx-font-weight: bold;"/>
-
-                                <Label text="Como funciona?"
-                                       style="-fx-text-fill: white; -fx-font-weight: bold;"/>
-
-                                <Label text="Multiplique cada algarismo pela potência de 16 correspondente à sua posição. Lembre-se de substituir as letras A, B, C, D, E e F pelos valores de 10 a 15."
-                                       wrapText="true"
-                                       style="-fx-text-fill: #d5deea; -fx-font-size: 12px;"/>
-
-                                <Label text="EXEMPLO: CONVERTER D PARA DECIMAL"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 11px; -fx-font-weight: bold;"/>
-
-                                <Label text="D = 13&#10;(13 x 16⁰)&#10;&#10;13 x 1 = 13"
-                                       style="-fx-text-fill: white; -fx-font-family: monospace; -fx-font-size: 12px;"/>
-
-                                <Label text="Resultado: 13"
-                                       style="-fx-text-fill: #72d6c9; -fx-font-size: 17px; -fx-font-weight: bold;"/>
-
-                                <Label text="A = 10 | B = 11 | C = 12&#10;D = 13 | E = 14 | F = 15"
-                                       wrapText="true"
-                                       style="-fx-text-fill: #d5deea; -fx-font-size: 11px;"/>
-
-                            </children>
-                        </VBox>
-
 
                         <!-- RESUMO -->
+
                         <VBox spacing="7"
                               style="-fx-background-color: #243a4f; -fx-background-radius: 10;">
 
@@ -309,28 +181,27 @@
                                 <Label text="RESUMO DOS MÉTODOS"
                                        style="-fx-text-fill: #72d6c9; -fx-font-size: 13px; -fx-font-weight: bold;"/>
 
-                                <Label text="Base 2  → Divisões por 2&#10;Base 8  → Divisões por 8&#10;Base 16 → Divisões por 16&#10;&#10;Em todos os casos, leia os restos de baixo para cima."
-                                       style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+                                <Label text="Decimal para outras bases: divisões sucessivas.&#10;&#10;Outras bases para decimal: potências da base.&#10;&#10;Binário para octal: agrupamento de 3 bits.&#10;&#10;Binário para hexadecimal: agrupamento de 4 bits.&#10;&#10;Octal e hexadecimal: conversão intermediária pelo binário."
+                                       wrapText="true"
+                                       style="-fx-text-fill: white; -fx-font-size: 11px;"/>
 
                             </children>
+
                         </VBox>
 
                     </children>
+
                 </VBox>
 
             </content>
+
         </ScrollPane>
 
         <!-- BOTÃO DE RETORNO -->
-        <HBox alignment="CENTER">
-            <children>
 
-                <Button text="Voltar para o conversor"
-                        onAction="#voltarTelaPrincipal"
-                        style="-fx-background-color: #72d6c9; -fx-text-fill: #101827; -fx-font-weight: bold; -fx-background-radius: 9; -fx-padding: 10 25 10 25; -fx-cursor: hand;"/>
-
-            </children>
-        </HBox>
+        <Button text="Voltar para o conversor"
+                onAction="#voltarTelaPrincipal"
+                style="-fx-background-color: #72d6c9; -fx-text-fill: #101827; -fx-font-weight: bold; -fx-background-radius: 9; -fx-padding: 10 25 10 25; -fx-cursor: hand;"/>
 
     </children>
 
