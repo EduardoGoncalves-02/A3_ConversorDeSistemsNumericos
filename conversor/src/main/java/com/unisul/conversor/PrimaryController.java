@@ -2,41 +2,53 @@ package com.unisul.conversor;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-
-import javafx.animation.PauseTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Label;
 import javafx.scene.input.Clipboard;
 import javafx.scene.input.ClipboardContent;
-import javafx.util.Duration;
 import java.io.IOException;
+import javafx.animation.PauseTransition;
+import javafx.scene.control.PopupControl;
+import javafx.stage.Popup;
+import javafx.util.Duration;
+import javafx.event.ActionEvent;
+import javafx.geometry.Bounds;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.event.ActionEvent;
 
 public class PrimaryController {
-    
-    @FXML
-private void onAbrirSegundaPagina() {
-    try {
-        App.setRoot("secondary");
-    } catch (IOException e) {
-        e.printStackTrace();
-    }
-}
 
-    @FXML private TextField txtDecimal;
-    @FXML private TextField txtBinario;
-    @FXML private TextField txtOctal;
-    @FXML private TextField txtHexadecimal;
-    @FXML private ListView<HistoricoConversao> listaHistorico;
-    @FXML private Label lblStatusHistorico;
+    @FXML
+    private void onAbrirSegundaPagina() {
+        try {
+            App.setRoot("secondary");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private TextField txtDecimal;
+    @FXML
+    private TextField txtBinario;
+    @FXML
+    private TextField txtOctal;
+    @FXML
+    private TextField txtHexadecimal;
+    @FXML
+    private ListView<HistoricoConversao> listaHistorico;
+    @FXML
+    private Label lblStatusHistorico;
+    private Popup popupCopiado;
 
     private final ConversorService service = new ConversorService();
 
-    private final ObservableList<HistoricoConversao> historico =
-            FXCollections.observableArrayList();
+    private final ObservableList<HistoricoConversao> historico
+            = FXCollections.observableArrayList();
 
     private static final int LIMITE_HISTORICO = 30;
 
@@ -78,7 +90,9 @@ private void onAbrirSegundaPagina() {
         // Conversão a partir do campo decimal
         txtDecimal.textProperty().addListener((obs, oldValue, newValue) -> {
 
-            if (atualizando) return;
+            if (atualizando) {
+                return;
+            }
 
             atualizando = true;
 
@@ -114,7 +128,9 @@ private void onAbrirSegundaPagina() {
         // Conversão a partir do campo binário
         txtBinario.textProperty().addListener((obs, oldValue, newValue) -> {
 
-            if (atualizando) return;
+            if (atualizando) {
+                return;
+            }
 
             atualizando = true;
 
@@ -150,7 +166,9 @@ private void onAbrirSegundaPagina() {
         // Conversão a partir do campo octal
         txtOctal.textProperty().addListener((obs, oldValue, newValue) -> {
 
-            if (atualizando) return;
+            if (atualizando) {
+                return;
+            }
 
             atualizando = true;
 
@@ -186,7 +204,9 @@ private void onAbrirSegundaPagina() {
         // Conversão a partir do campo hexadecimal
         txtHexadecimal.textProperty().addListener((obs, oldValue, newValue) -> {
 
-            if (atualizando) return;
+            if (atualizando) {
+                return;
+            }
 
             atualizando = true;
 
@@ -344,8 +364,8 @@ private void onAbrirSegundaPagina() {
     @FXML
     private void onReutilizarHistorico() {
 
-        HistoricoConversao selecionada =
-                listaHistorico.getSelectionModel().getSelectedItem();
+        HistoricoConversao selecionada
+                = listaHistorico.getSelectionModel().getSelectedItem();
 
         if (selecionada == null) {
 
@@ -399,8 +419,8 @@ private void onAbrirSegundaPagina() {
 
             case "Decimal":
 
-                String[] d =
-                        service.converterDeDecimal(item.getEntrada());
+                String[] d
+                        = service.converterDeDecimal(item.getEntrada());
 
                 if (d != null && d.length >= 3) {
 
@@ -413,8 +433,8 @@ private void onAbrirSegundaPagina() {
 
             case "Binário":
 
-                String[] b =
-                        service.converterDeBinario(item.getEntrada());
+                String[] b
+                        = service.converterDeBinario(item.getEntrada());
 
                 if (b != null && b.length >= 3) {
 
@@ -427,8 +447,8 @@ private void onAbrirSegundaPagina() {
 
             case "Octal":
 
-                String[] o =
-                        service.converterDeOctal(item.getEntrada());
+                String[] o
+                        = service.converterDeOctal(item.getEntrada());
 
                 if (o != null && o.length >= 3) {
 
@@ -441,8 +461,8 @@ private void onAbrirSegundaPagina() {
 
             case "Hexadecimal":
 
-                String[] h =
-                        service.converterDeHexadecimal(item.getEntrada());
+                String[] h
+                        = service.converterDeHexadecimal(item.getEntrada());
 
                 if (h != null && h.length >= 3) {
 
@@ -460,24 +480,36 @@ private void onAbrirSegundaPagina() {
 
     // Botões de copiar
     @FXML
-    private void onCopiarDecimal() {
-        copiarParaAreaTransferencia(txtDecimal.getText());
-    }
+private void onCopiarDecimal(ActionEvent event) {
+    copiarParaAreaTransferencia(
+        txtDecimal.getText(),
+        (Button) event.getSource()
+    );
+}
 
     @FXML
-    private void onCopiarBinario() {
-        copiarParaAreaTransferencia(txtBinario.getText());
-    }
+private void onCopiarBinario(ActionEvent event) {
+    copiarParaAreaTransferencia(
+        txtBinario.getText(),
+        (Button) event.getSource()
+    );
+}
 
     @FXML
-    private void onCopiarOctal() {
-        copiarParaAreaTransferencia(txtOctal.getText());
-    }
+private void onCopiarOctal(ActionEvent event) {
+    copiarParaAreaTransferencia(
+        txtOctal.getText(),
+        (Button) event.getSource()
+    );
+}
 
-    @FXML
-    private void onCopiarHexadecimal() {
-        copiarParaAreaTransferencia(txtHexadecimal.getText());
-    }
+@FXML
+private void onCopiarHexadecimal(ActionEvent event) {
+    copiarParaAreaTransferencia(
+        txtHexadecimal.getText(),
+        (Button) event.getSource()
+    );
+}
 
     // Limpa todos os campos
     private void limparTodos() {
@@ -489,17 +521,17 @@ private void onAbrirSegundaPagina() {
     }
 
     // Copia o conteúdo para a área de transferência
-    private void copiarParaAreaTransferencia(String texto) {
-
-        if (texto != null && !texto.isEmpty()) {
-
-            ClipboardContent content = new ClipboardContent();
-
-            content.putString(texto);
-
-            Clipboard.getSystemClipboard().setContent(content);
-        }
+    private void copiarParaAreaTransferencia(String texto, Button botao) {
+    if (texto == null || texto.isEmpty()) {
+        return;
     }
+
+    ClipboardContent content = new ClipboardContent();
+    content.putString(texto);
+    Clipboard.getSystemClipboard().setContent(content);
+
+    mostrarAvisoCopiado(botao);
+}
 
     // Classe responsável por armazenar cada conversão
     public static class HistoricoConversao {
@@ -561,5 +593,48 @@ private void onAbrirSegundaPagina() {
                     + "   HEX " + hexadecimal;
         }
     }
-}
 
+private void mostrarAvisoCopiado(Button botao) {
+
+    if (popupCopiado != null) {
+        popupCopiado.hide();
+    }
+
+    popupCopiado = new Popup();
+
+    Label mensagem = new Label("✓ Copiado!");
+
+    mensagem.setStyle(
+        "-fx-background-color: #20c997;" +
+        "-fx-text-fill: white;" +
+        "-fx-font-size: 12px;" +
+        "-fx-font-weight: bold;" +
+        "-fx-padding: 7 12;" +
+        "-fx-background-radius: 6;"
+    );
+
+    popupCopiado.getContent().add(mensagem);
+    popupCopiado.setAutoHide(true);
+
+    // Obtém a posição do botão na tela
+    Bounds posicao = botao.localToScreen(botao.getBoundsInLocal());
+
+    if (posicao == null) {
+        return;
+    }
+
+    // Exibe o aviso ao lado direito do botão
+    popupCopiado.show(
+        botao,
+        posicao.getMaxX() + 8,
+        posicao.getMinY()
+    );
+
+    // Fecha automaticamente após 1,5 segundo
+    PauseTransition pausa = new PauseTransition(Duration.seconds(1.5));
+
+    pausa.setOnFinished(event -> popupCopiado.hide());
+
+    pausa.play();
+}
+}
